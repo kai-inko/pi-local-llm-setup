@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "mcp-server-filesystem",
+      "args": ["@SANDBOX@"],
+      "inheritEnv": false,
+      "lifecycle": "lazy",
+      "roots": false,
+      "directTools": false,
+      "approveTools": true,
+      "exposeResources": false,
+      "openUi": false,
+      "includeTools": ["list_allowed_directories", "list_directory", "get_file_info", "read_text_file"]
+    },
+    "sequential-thinking": {
+      "command": "mcp-server-sequential-thinking",
+      "args": [],
+      "inheritEnv": false,
+      "lifecycle": "lazy",
+      "roots": false,
+      "directTools": false,
+      "approveTools": true,
+      "exposeResources": false,
+      "openUi": false
+    }
+  },
+  "settings": {"idleTimeout": 10, "semanticSearch": false}
+}

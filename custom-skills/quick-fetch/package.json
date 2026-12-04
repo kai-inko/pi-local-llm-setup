@@ -1,0 +1,10 @@
+{
+  "name": "pi-quick-fetch",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": { "test": "node --test tests/*.test.mjs" },
+  "peerDependencies": { "@earendil-works/pi-coding-agent": "*", "typebox": "*" },
+  "pi": { "extensions": ["extensions/quick-fetch.ts"], "skills": ["skills/quick-fetch"] }
+}

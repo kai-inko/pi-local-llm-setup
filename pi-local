@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export PI_CODING_AGENT_DIR="${PI_CODING_AGENT_DIR:-$HOME/.local/share/pi-local-llm-setup/agent}"
+export PI_OFFLINE=1
+state=${PI_SETUP_STATE:-$HOME/.local/state/pi-local-llm-setup}
+if [[ ${1:-} == --version ]]; then
+  exec "$state/npm/node_modules/.bin/pi" --version
+fi
+if [[ ${1:-} != --provider || ${3:-} != --model || -z ${2:-} || -z ${4:-} ]]; then
+  printf 'Usage: pi-local --provider NAME --model ID [Pi args...]\n' >&2
+  exit 2
+fi
+provider=$2 model=$4
+shift 4
+# Do not permit a later argument to select another profile or provider.
+for arg in "$@"; do
+  case "$arg" in
+    --provider*|--model*|--agent-dir*|--api-key*|--models*|--extension*|-e|--resume|-r|--continue|-c|--session*)
+      printf 'Disallowed wrapper option\n' >&2; exit 2;;
+  esac
+done
+python3 - "$provider" "$model" <<'PY'
+import json, os, sys
+from pathlib import Path
+file = Path(os.environ['PI_CODING_AGENT_DIR'])/'models.json'
+try:
+    provider = json.loads(file.read_text(encoding='utf-8'))['providers'][sys.argv[1]]
+    assert any(m['id'] == sys.argv[2] for m in provider['models'])
+except (AssertionError, OSError, ValueError, KeyError, TypeError):
+    sys.exit('Configure this local provider and model first with configure-model.sh.')
+PY
+exec "$state/npm/node_modules/.bin/pi" --provider "$provider" --model "$model" "$@"

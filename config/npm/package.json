@@ -1,0 +1,11 @@
+{
+  "name": "pi-local-llm-runtime",
+  "private": true,
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "1.8.0",
+    "pi-mcp-adapter": "7.0.1",
+    "@modelcontextprotocol/server-filesystem": "2.4.1",
+    "@modelcontextprotocol/server-sequential-thinking": "2.2.0"
+  },
+  "overrides": { "standardwebhooks": { "@stablelib/ed25519": "2.1.1" } }
+}

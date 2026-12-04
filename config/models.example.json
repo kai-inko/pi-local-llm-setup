@@ -1,0 +1,11 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "local": {
+      "api": "openai-completions",
+      "baseUrl": "http://127.0.0.1:11434/v1",
+      "apiKey": "local",
+      "models": [{"id": "replace-with-existing-model", "input": ["text"], "reasoning": false, "contextWindow": 8192, "maxTokens": 2048}]
+    }
+  }
+}

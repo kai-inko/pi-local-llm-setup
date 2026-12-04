@@ -1,0 +1,7 @@
+{
+  "target": "Ubuntu 22.04 and newer; validation matrix pending",
+  "runtime": {"node": "24 LTS recommended, minimum 24", "npm": "bundled with Node", "python": ">=3.10", "pi": "1.8.0", "pi-mcp-adapter": "7.0.1"},
+  "npmLock": "config/npm/package-lock.json",
+  "systemOptional": ["git", "gh", "curl", "ca-certificates", "ripgrep", "jq", "pipx", "python3-venv", "g++", "gdb", "clang", "cmake", "golang", "rustc", "shellcheck"],
+  "notAutoInstalled": ["Node.js", "uv", "GPU drivers", "inference engines", "browser binaries", "container infrastructure", "model weights"]
+}

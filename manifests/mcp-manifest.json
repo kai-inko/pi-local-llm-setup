@@ -1,0 +1,262 @@
+{
+  "servers": {
+    "filesystem": {
+      "source": "modelcontextprotocol/servers",
+      "auditVersion": "2.4.1",
+      "windows": "enabled",
+      "ubuntu": "optional when sandbox and pinned npm dependency are available",
+      "lifecycle": "lazy",
+      "approval": false,
+      "allowlist": [
+        "read_text_file",
+        "list_directory",
+        "get_file_info",
+        "list_allowed_directories"
+      ]
+    },
+    "sequential-thinking": {
+      "source": "modelcontextprotocol/servers",
+      "auditVersion": "2.2.0",
+      "windows": "enabled",
+      "ubuntu": "optional when sandbox and pinned npm dependency are available",
+      "lifecycle": "lazy",
+      "approval": false
+    },
+    "memory": {
+      "source": "modelcontextprotocol/servers",
+      "auditVersion": "2.2.2",
+      "windows": "enabled",
+      "ubuntu": "withheld",
+      "lifecycle": "lazy",
+      "approval": [
+        "create_*",
+        "add_*",
+        "delete_*"
+      ]
+    },
+    "everything": {
+      "source": "modelcontextprotocol/servers",
+      "auditVersion": "2.4.0",
+      "windows": "installed",
+      "ubuntu": "withheld"
+    },
+    "time": {
+      "source": "modelcontextprotocol/servers",
+      "auditVersion": "2026.11.27",
+      "windows": "enabled",
+      "ubuntu": "withheld",
+      "lifecycle": "lazy",
+      "approval": false
+    },
+    "git": {
+      "source": "modelcontextprotocol/servers",
+      "auditVersion": "2026.11.27",
+      "windows": "installed",
+      "ubuntu": "withheld"
+    },
+    "fetch": {
+      "source": "modelcontextprotocol/servers",
+      "auditVersion": "2026.11.27",
+      "windows": "enabled",
+      "ubuntu": "withheld",
+      "lifecycle": "lazy",
+      "approval": true
+    },
+    "markitdown": {
+      "source": "microsoft/markitdown",
+      "auditVersion": "0.0.1a9",
+      "windows": "installed",
+      "ubuntu": "withheld"
+    },
+    "context7": {
+      "source": "upstash/context7",
+      "auditVersion": "4.9.3",
+      "windows": "enabled",
+      "ubuntu": "withheld",
+      "lifecycle": "lazy",
+      "approval": true
+    },
+    "graphify": {
+      "source": "Graphify-Labs/graphify",
+      "auditVersion": "0.9.125",
+      "windows": "installed",
+      "ubuntu": "withheld"
+    },
+    "sqlite-toolbox": {
+      "source": "googleapis/mcp-toolbox",
+      "auditVersion": "1.18.0 (24762d9)",
+      "windows": "installed",
+      "ubuntu": "withheld"
+    },
+    "github": {
+      "source": "github/github-mcp-server",
+      "auditVersion": "2.3.0 (c6b62954c062b3ad779f4e208716e09cb4a723e0)",
+      "windows": "enabled",
+      "ubuntu": "withheld",
+      "lifecycle": "lazy",
+      "approval": true,
+      "allowlist": [
+        "get_file_contents",
+        "get_commit",
+        "get_latest_release"
+      ]
+    },
+    "playwright": {
+      "source": "microsoft/playwright-mcp",
+      "auditVersion": "0.0.86",
+      "windows": "enabled",
+      "ubuntu": "withheld",
+      "lifecycle": "lazy",
+      "approval": true,
+      "allowlist": [
+        "browser_navigate",
+        "browser_snapshot",
+        "browser_click",
+        "browser_tabs",
+        "browser_close",
+        "browser_wait_for"
+      ]
+    },
+    "chrome-devtools": {
+      "source": "ChromeDevTools/chrome-devtools-mcp",
+      "auditVersion": "1.15.0",
+      "windows": "enabled",
+      "ubuntu": "withheld",
+      "lifecycle": "lazy",
+      "approval": true,
+      "allowlist": [
+        "list_pages",
+        "new_page",
+        "close_page",
+        "navigate_page",
+        "take_snapshot",
+        "list_console_messages"
+      ]
+    },
+    "graphify-scoped": {
+      "ubuntu": "withheld",
+      "windows": "enabled",
+      "lifecycle": "lazy",
+      "approval": false,
+      "source": "https://github.com/Graphify-Labs/graphify",
+      "auditVersion": "0.9.125"
+    },
+    "markitdown-scoped": {
+      "ubuntu": "withheld",
+      "windows": "enabled",
+      "lifecycle": "lazy",
+      "approval": true,
+      "source": "https://github.com/microsoft/markitdown",
+      "auditVersion": "0.0.1a9"
+    },
+    "agy-fast": {
+      "ubuntu": "withheld",
+      "windows": "enabled",
+      "lifecycle": "lazy",
+      "approval": [
+        "apply_edits",
+        "run_checks"
+      ],
+      "source": "https://github.com/INK-Q/agy-fast",
+      "auditVersion": "0.3.4"
+    },
+    "gitnexus": {
+      "ubuntu": "withheld",
+      "windows": "enabled",
+      "lifecycle": "lazy",
+      "approval": false,
+      "excludedTools": [
+        "rename"
+      ],
+      "source": "https://github.com/abhigyanpatwari/GitNexus",
+      "auditVersion": "1.6.13-rc.260"
+    },
+    "kicad-seeed": {
+      "ubuntu": "excluded",
+      "windows": "enabled",
+      "lifecycle": "lazy",
+      "approval": true,
+      "allowlist": [
+        "get_pcb_statistics",
+        "list_pcb_footprints",
+        "analyze_pcb_nets",
+        "find_tracks_by_net",
+        "list_schematic_components",
+        "get_symbol_details",
+        "search_symbols",
+        "list_schematic_nets",
+        "get_schematic_info",
+        "run_erc",
+        "run_drc",
+        "get_erc_violations",
+        "get_drc_violations"
+      ]
+    },
+    "kicad-mixelpixx": {
+      "ubuntu": "excluded",
+      "windows": "enabled",
+      "lifecycle": "lazy-keep-alive",
+      "approval": true
+    },
+    "freecad": {
+      "ubuntu": "excluded",
+      "windows": "enabled",
+      "lifecycle": "lazy",
+      "approval": true
+    },
+    "arduino-mcp": {
+      "ubuntu": "excluded",
+      "windows": "enabled",
+      "lifecycle": "lazy",
+      "approval": true,
+      "allowlist": [
+        "list_board_reference",
+        "search_board_reference",
+        "get_board_details",
+        "list_supported_boards",
+        "list_serial_ports",
+        "arduino_cli_doctor"
+      ]
+    },
+    "autodesk-fusion": {
+      "ubuntu": "excluded",
+      "windows": "disabled",
+      "lifecycle": "lazy",
+      "approval": true
+    },
+    "matlab": {
+      "ubuntu": "excluded",
+      "windows": "disabled",
+      "lifecycle": "lazy",
+      "approval": true
+    },
+    "rea": {
+      "ubuntu": "withheld",
+      "windows": "enabled",
+      "lifecycle": "lazy",
+      "approval": false,
+      "source": "https://github.com/morluto/rea",
+      "auditVersion": "7.0.0"
+    },
+    "serena": {
+      "windows": "not configured",
+      "ubuntu": "withheld"
+    },
+    "repomix": {
+      "windows": "not configured",
+      "ubuntu": "withheld"
+    },
+    "firecrawl": {
+      "windows": "not configured",
+      "ubuntu": "excluded"
+    },
+    "billion-context": {
+      "windows": "not configured",
+      "ubuntu": "withheld"
+    }
+  },
+  "notes": [
+    "Windows audit only; no Linux runtime certification.",
+    "No credentials, original paths, environment values, or wrappers exported."
+  ]
+}

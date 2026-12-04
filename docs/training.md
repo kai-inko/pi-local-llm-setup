@@ -1,0 +1,7 @@
+# Training profiles
+
+`bash configure-training.sh --cpu-only --dry-run` prints direct pins. Without dry-run it installs into a dedicated Python venv, runs pip check and runs a tiny synthetic FP32 training/checkpoint smoke test. It does not launch any persistent service or fetch data or model weights. The CPU profile is experimental; transitive wheel locks, security qualification and target-host tests are pending. The synthetic test is not a benchmark or proof of SFT/LoRA compatibility.
+
+CUDA, ROCm, low-VRAM and multi-GPU profiles fail closed rather than choose unverified wheels. On a CMP 40HX verify the actual compute capability with the installed driver; do not assume BF16 or FlashAttention 2 on Turing. Consider FP16 only after testing device and kernel support. ROCm additionally requires a supported GPU, OS/kernel and driver combination listed upstream. For low VRAM, verify the quantization backend before attempting QLoRA. Never install drivers from this project.
+
+As a rough planning figure, full-parameter Adam-style fine-tuning of a 7B model can exceed 100 GB before activations. LoRA reduces optimizer state, not the base weights; QLoRA reduces base weight memory but still needs space for activations, gradients and runtime overhead. Context length, batch size and checkpointing materially change memory requirements. Allow several GB of disk for the experimental CPU stack before any user datasets, models or checkpoints.

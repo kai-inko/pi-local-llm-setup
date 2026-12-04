@@ -1,0 +1,15 @@
+{
+  "profiles": {
+    "cpu-only": {
+      "torch": "2.9.1+cpu",
+      "torchIndex": "https://download.pytorch.org/whl/cpu",
+      "packages": ["transformers==4.57.6", "datasets==4.4.2", "tokenizers==0.22.2", "accelerate==1.12.0", "peft==0.18.1", "trl==0.26.2", "safetensors==0.7.0", "numpy==2.2.6", "scipy==1.15.3"],
+      "status": "experimental; direct pins only; native wheel and advisory verification pending"
+    },
+    "cuda": {"status":"Withheld: no native CUDA validation. Do not infer compute capability or kernel support from VRAM."},
+    "rocm": {"status":"Withheld: native supported GPU, kernel/driver and ROCm wheel matrix not validated."},
+    "low-vram": {"status":"Withheld: QLoRA backend and bitsandbytes kernels not validated on target GPU."},
+    "multi-gpu": {"status":"Withheld: CUDA/ROCm collective support and topology not validated."}
+  },
+  "notInstalled": ["Unsloth", "bitsandbytes", "Sentence Transformers", "TensorBoard", "MLflow", "JupyterLab"]
+}

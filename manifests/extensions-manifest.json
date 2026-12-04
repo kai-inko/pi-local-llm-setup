@@ -1,0 +1,40 @@
+{
+  "packages": [
+    {
+      "package": "pi-antigravity",
+      "version": "0.16.0",
+      "ubuntu": "withheld",
+      "source": "git+https://github.com/Rahularya01/pi-antigravity.git"
+    },
+    {
+      "package": "pi-codex",
+      "version": "0.1.1",
+      "ubuntu": "withheld",
+      "source": "https://github.com/quantmind-br/pi-codex.git"
+    },
+    {
+      "package": "pi-skills-sh",
+      "version": "0.2.1",
+      "ubuntu": "withheld",
+      "source": "https://github.com/jal-co/pi-skills-sh.git"
+    },
+    {
+      "package": "pi-mcp-adapter",
+      "version": "7.0.1",
+      "ubuntu": "pinned",
+      "source": "git+https://github.com/nicobailon/pi-mcp-adapter.git"
+    },
+    {
+      "package": "pi-quick-fetch",
+      "version": "0.1.0",
+      "ubuntu": "bundled",
+      "source": null
+    },
+    {
+      "package": "billion-context-pi",
+      "windows": "audit candidate; not installed",
+      "ubuntu": "withheld; native extension not verified"
+    }
+  ],
+  "antigravityAuditAvailable": false
+}
